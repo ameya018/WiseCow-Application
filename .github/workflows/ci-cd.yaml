@@ -52,7 +52,7 @@ jobs:
             set -e
 
             kubectl set image deployment/wisecow \
-              wisecow=ameya318/wisecow:${{ github.sha }}
+              wisecow=ameya318/wisecow:${{ github.run_number }}
 
             kubectl rollout status deployment/wisecow --timeout=180s
 
