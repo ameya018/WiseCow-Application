@@ -38,7 +38,7 @@ jobs:
           context: .
           push: true
           tags: |
-            ameya318/wisecow:${{ github.sha }}
+            ameya318/wisecow:${{ github.run_number }}
             ameya318/wisecow:latest
 
       # 5. Deploy to EC2 Kubernetes cluster
