@@ -1,28 +1,76 @@
-# Cow wisdom web server
+Wisecow Application – Kubernetes Deployment
 
-## Prerequisites
+Project Overview
+This project containerizes the Wisecow application using Docker and deploys it to Kubernetes on an AWS EC2 instance using k3s.
 
-```
-sudo apt install fortune-mod cowsay -y
-```
+GitHub Actions automates building and pushing the Docker image to Docker Hub and deploying the updated application to Kubernetes.
+Technologies Used
+- AWS EC2 and Ubuntu
+- Docker and Docker Hub
+- Kubernetes (k3s)
+- GitHub and GitHub Actions
+- Traefik Ingress
+- OpenSSL and TLS
 
-## How to use?
+Architecture
+GitHub
+  |
+  v
+GitHub Actions
+  |
+  +--> Build Docker image
+  |
+  +--> Push image to Docker Hub
+  |
+  +--> SSH to EC2 and update Kubernetes
+                 |
+                 v
+              k3s Cluster
+                 |
+          Wisecow Pods (2)
+                 |
+          Kubernetes Service
+                 |
+           Traefik Ingress
+                 |
+              HTTPS
 
-1. Run `./wisecow.sh`
-2. Point the browser to server port (default 4499)
 
-## What to expect?
-![wisecow](https://github.com/nyrahul/wisecow/assets/9133227/8d6bfde3-4a5a-480e-8d55-3fef60300d98)
+Deployment
+Build the Docker image:
+docker build -t ameya318/wisecow:latest .
+Apply the Kubernetes manifests:
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
+kubectl apply -f k8s/ingress.yaml
+Check the deployment:
+kubectl get pods
+kubectl get svc
+kubectl get ingress
 
-# Problem Statement
-Deploy the wisecow application as a k8s app
+CI/CD
+The GitHub Actions workflow:
+1. Builds the Docker image.
+2. Pushes the image to Docker Hub.
+3. Connects to the EC2 instance using SSH.
+4. Updates the Kubernetes Deployment.
+Docker Hub credentials and EC2 SSH details are stored in GitHub Actions Secrets.
+TLS
+Traefik handles HTTPS traffic and forwards requests to the Wisecow Service.
 
-## Requirement
-1. Create Dockerfile for the image and corresponding k8s manifest to deploy in k8s env. The wisecow service should be exposed as k8s service.
-2. Github action for creating new image when changes are made to this repo
-3. [Challenge goal]: Enable secure TLS communication for the wisecow app.
+A self-signed TLS certificate is used. HTTPS traffic is encrypted, but browsers show a certificate warning because the certificate is not issued by a publicly trusted authority.
 
-## Expected Artifacts
-1. Github repo containing the app with corresponding dockerfile, k8s manifest, any other artifacts needed.
-2. Github repo with corresponding github action.
-3. Github repo should be kept private and the access should be enabled for following github IDs: nyrahul
+Application URL:
+https://15.252.96.44
+
+Screenshots
+Docker Hub – Published Images
+
+GitHub Actions – Successful Pipeline
+
+Kubernetes – Pods, Service and Ingress
+
+Repository Links
+- Source project: https://github.com/nyrahul/wisecow
+- Project repository: https://github.com/ameya018/WiseCow-Application
+- Docker Hub: https://hub.docker.com/r/ameya318/wisecow
